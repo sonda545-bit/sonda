@@ -10,6 +10,7 @@ const NAV = [
   { href: "/showreel", label: "Showreel" },
   { href: "/matte-paint", label: "Matte Paint" },
   { href: "/concept", label: "Concept" },
+  { href: "/etc", label: "Etc" },
 ];
 
 export default function Header() {

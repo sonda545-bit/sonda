@@ -217,7 +217,57 @@ export const projects: Project[] = [
 ];
 
 /* ---------------------------------------------------------------------------
- *  3. 콘셉트 아트 (CONCEPT 페이지)
+ *  3. ETC — 광고 · 뮤직비디오 등 (ETC 페이지)
+ *  · 사용법은 위 프로젝트와 같습니다. 주소는 /etc/<id> 로 자동 생성됩니다.
+ *  · cover: 가로 16:9 썸네일 / category: "Commercial", "Music Video" 등
+ *  · video: YouTube·Vimeo 링크 또는 MP4 경로 (없으면 "" 또는 줄 삭제)
+ *  · 이미지 폴더 예: public/images/etc/etc-01/shot-01-after.jpg
+ *  · 아래 두 항목은 레이아웃 확인용 샘플입니다. 실제 작업으로 교체하거나 삭제하세요.
+ * ------------------------------------------------------------------------- */
+const etcShot = (project: string, n: number, title: string, description: string, hasBefore = true) => ({
+  id: `shot-${String(n).padStart(2, "0")}`,
+  title,
+  before: hasBefore ? `/images/etc/${project}/shot-${String(n).padStart(2, "0")}-before.jpg` : "",
+  after: `/images/etc/${project}/shot-${String(n).padStart(2, "0")}-after.jpg`,
+  description,
+  order: n,
+});
+
+export const etcProjects: Project[] = [
+  {
+    id: "etc-01",
+    title: "COMMERCIAL 01",
+    year: "",
+    category: "Commercial",
+    cover: "/images/etc/etc-01/cover.jpg",
+    video: "",
+    role: "Digital Matte Painter",
+    scope: ["Matte Painting"],
+    description: "Placeholder — replace with a commercial project.",
+    software: [],
+    featured: false,
+    order: 1,
+    shots: [etcShot("etc-01", 1, "Shot title", "Placeholder shot.", false)],
+  },
+  {
+    id: "etc-02",
+    title: "MUSIC VIDEO 01",
+    year: "",
+    category: "Music Video",
+    cover: "/images/etc/etc-02/cover.jpg",
+    video: "",
+    role: "Digital Matte Painter",
+    scope: ["Matte Painting"],
+    description: "Placeholder — replace with a music video project.",
+    software: [],
+    featured: false,
+    order: 2,
+    shots: [etcShot("etc-02", 1, "Shot title", "Placeholder shot.", false)],
+  },
+];
+
+/* ---------------------------------------------------------------------------
+ *  4. 콘셉트 아트 (CONCEPT 페이지)
  *  · featured: true 인 항목이 홈 화면 CONCEPT 섹션에 표시됩니다 (최대 4개).
  * ------------------------------------------------------------------------- */
 export const concepts: ConceptArtwork[] = [

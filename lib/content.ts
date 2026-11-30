@@ -1,21 +1,30 @@
-import { projects, concepts, site } from "@/data/site";
+import { projects, etcProjects, concepts, site } from "@/data/site";
+import type { Project } from "@/lib/types";
 
 const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
 
 export { site };
 
-export const getProjects = () =>
-  [...projects].sort(byOrder).map((p) => ({ ...p, shots: [...p.shots].sort(byOrder) }));
+/** "matte" = MATTE PAINT 페이지, "etc" = ETC 페이지 */
+export type Section = "matte" | "etc";
+export const sectionInfo = {
+  matte: { path: "/matte-paint", label: "Matte Paint" },
+  etc: { path: "/etc", label: "Etc" },
+} as const;
 
-export const getProject = (id: string) => getProjects().find((p) => p.id === id);
+const sorted = (list: Project[]) => [...list].sort(byOrder).map((p) => ({ ...p, shots: [...p.shots].sort(byOrder) }));
+
+export const getProjects = (section: Section = "matte") => sorted(section === "etc" ? etcProjects : projects);
+
+export const getProject = (id: string, section: Section = "matte") => getProjects(section).find((p) => p.id === id);
 
 export const getFeaturedProjects = () => {
   const f = getProjects().filter((p) => p.featured);
   return f.length ? f : getProjects().slice(0, 4);
 };
 
-export const getAdjacentProjects = (id: string) => {
-  const list = getProjects();
+export const getAdjacentProjects = (id: string, section: Section = "matte") => {
+  const list = getProjects(section);
   const i = list.findIndex((p) => p.id === id);
   return {
     prev: i > 0 ? list[i - 1] : list[list.length - 1],

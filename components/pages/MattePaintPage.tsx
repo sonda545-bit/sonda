@@ -19,7 +19,7 @@ export default function MattePaintPage() {
                   className="group block focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-8 focus-visible:outline-paper"
                 >
                   <SmartImage
-                    src={p.poster}
+                    src={p.poster || p.cover}
                     alt={`${p.title} poster`}
                     className="aspect-[2/3]"
                     imgClassName="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035]"

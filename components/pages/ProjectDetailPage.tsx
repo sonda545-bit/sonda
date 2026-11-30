@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { getAdjacentProjects, getProject, pad } from "@/lib/content";
+import { getAdjacentProjects, getProject, pad, sectionInfo, type Section } from "@/lib/content";
 import type { ViewerItem } from "@/lib/types";
 import { LineButton, Reveal, SmartImage } from "@/components/ui";
 import Lightbox from "@/components/Lightbox";
+import VideoPlayer from "@/components/VideoPlayer";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export default function ProjectDetailPage({ id }: { id: string }) {
-  const project = getProject(id);
+export default function ProjectDetailPage({ id, section = "matte" }: { id: string; section?: Section }) {
+  const project = getProject(id, section);
+  const back = sectionInfo[section];
   const [open, setOpen] = useState<number | null>(null);
 
   const items: ViewerItem[] = useMemo(
@@ -32,27 +34,31 @@ export default function ProjectDetailPage({ id }: { id: string }) {
       <section className="mx-auto max-w-site px-5 pb-20 pt-48 md:px-10">
         <p className="text-[11px] uppercase tracking-[0.3em] text-mute">Project not found</p>
         <div className="mt-8">
-          <LineButton href="/matte-paint">Back to Matte Paint</LineButton>
+          <LineButton href={back.path}>Back to {back.label}</LineButton>
         </div>
       </section>
     );
   }
 
-  const { prev, next } = getAdjacentProjects(project.id);
+  const { prev, next } = getAdjacentProjects(project.id, section);
+  const many = prev.id !== project.id;
+  const thumb = (p: typeof prev) => (section === "etc" ? p.cover : p.poster || p.cover);
+  const thumbCls = section === "etc" ? "aspect-video w-24" : "aspect-[2/3] w-16";
   const meta = [
+    { k: "Type", v: project.category ?? "" },
     { k: "Year", v: project.year },
     { k: "Role", v: project.role },
     { k: "Scope", v: project.scope.join(", ") },
     { k: "Software", v: project.software.join(", ") },
     ...(project.credits ?? []).map((c) => ({ k: c.label, v: c.value })),
-  ];
+  ].filter((m) => m.v && m.v.trim() !== "");
 
   return (
     <>
       {/* PROJECT HEADER */}
       <header className="mx-auto max-w-site px-5 pt-28 md:px-10 md:pt-40">
-        <Link href="/matte-paint" className="group inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-mute transition-colors hover:text-paper">
-          <span aria-hidden className="transition-transform duration-500 group-hover:-translate-x-1">←</span> Back to Matte Paint
+        <Link href={back.path} className="group inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-mute transition-colors hover:text-paper">
+          <span aria-hidden className="transition-transform duration-500 group-hover:-translate-x-1">←</span> Back to {back.label}
         </Link>
         <div className="mt-10 grid gap-12 border-b border-line pb-14 md:mt-14 md:grid-cols-12 md:pb-20">
           <div className="md:col-span-7">
@@ -85,6 +91,15 @@ export default function ProjectDetailPage({ id }: { id: string }) {
           </motion.dl>
         </div>
       </header>
+
+      {/* 영상 (Etc 등 video 가 있을 때만) */}
+      {project.video && (
+        <section className="mx-auto max-w-[1440px] px-5 pt-16 md:px-10 md:pt-24" aria-label={`${project.title} video`}>
+          <Reveal>
+            <VideoPlayer src={project.video} title={project.title} />
+          </Reveal>
+        </section>
+      )}
 
       {/* PROJECT GALLERY */}
       <section className="mx-auto max-w-[1440px] px-5 pt-16 md:px-10 md:pt-24" aria-label={`${project.title} shots`}>
@@ -122,22 +137,24 @@ export default function ProjectDetailPage({ id }: { id: string }) {
       </section>
 
       {/* PREV / NEXT */}
+      {many && (
       <nav className="mx-auto mt-28 grid max-w-site grid-cols-2 border-y border-line md:mt-40" aria-label="Project navigation">
-        <Link href={`/matte-paint/${prev.id}`} className="group flex items-center gap-4 border-r border-line px-5 py-10 transition-colors hover:bg-ink-2 md:gap-8 md:px-10 md:py-14">
-          <SmartImage src={prev.poster} alt="" className="hidden aspect-[2/3] w-16 shrink-0 sm:block" imgClassName="h-full w-full object-cover" />
+        <Link href={`${back.path}/${prev.id}`} className="group flex items-center gap-4 border-r border-line px-5 py-10 transition-colors hover:bg-ink-2 md:gap-8 md:px-10 md:py-14">
+          <SmartImage src={thumb(prev)} alt="" className={`hidden ${thumbCls} shrink-0 sm:block`} imgClassName="h-full w-full object-cover" />
           <span>
             <span className="block text-[10px] uppercase tracking-[0.3em] text-mute">← Previous</span>
             <span className="mt-2 block font-display text-[clamp(1rem,2.2vw,1.6rem)] font-semibold uppercase tracking-[0.02em] text-paper">{prev.title}</span>
           </span>
         </Link>
-        <Link href={`/matte-paint/${next.id}`} className="group flex items-center justify-end gap-4 px-5 py-10 text-right transition-colors hover:bg-ink-2 md:gap-8 md:px-10 md:py-14">
+        <Link href={`${back.path}/${next.id}`} className="group flex items-center justify-end gap-4 px-5 py-10 text-right transition-colors hover:bg-ink-2 md:gap-8 md:px-10 md:py-14">
           <span>
             <span className="block text-[10px] uppercase tracking-[0.3em] text-mute">Next →</span>
             <span className="mt-2 block font-display text-[clamp(1rem,2.2vw,1.6rem)] font-semibold uppercase tracking-[0.02em] text-paper">{next.title}</span>
           </span>
-          <SmartImage src={next.poster} alt="" className="hidden aspect-[2/3] w-16 shrink-0 sm:block" imgClassName="h-full w-full object-cover" />
+          <SmartImage src={thumb(next)} alt="" className={`hidden ${thumbCls} shrink-0 sm:block`} imgClassName="h-full w-full object-cover" />
         </Link>
       </nav>
+      )}
 
       <Lightbox items={items} index={open} onClose={() => setOpen(null)} onIndexChange={setOpen} />
     </>

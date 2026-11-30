@@ -28,8 +28,14 @@ export type Project = {
   id: string;
   title: string;
   year: string;
-  poster: string;
+  /** 세로 2:3 포스터 (MATTE PAINT). Etc 는 비워두면 cover 사용 */
+  poster?: string;
+  /** 가로 썸네일 (홈 / Etc 목록) */
   cover: string;
+  /** Etc 전용: 구분 표시 (예: "Commercial", "Music Video") */
+  category?: string;
+  /** Etc 전용: 상세 페이지 상단 영상 (YouTube / Vimeo / MP4) */
+  video?: string;
   role: string;
   scope: string[];
   description?: string;
