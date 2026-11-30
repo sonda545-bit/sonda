@@ -24,7 +24,7 @@ export default function MattePaintPage() {
                     className="aspect-[2/3]"
                     imgClassName="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035]"
                   />
-                  <h2 className="mt-4 truncate font-display text-[13px] font-medium tracking-[0.12em] text-paper">{p.title}</h2>
+                  <h2 className="mt-4 line-clamp-2 break-keep font-display text-[13px] font-medium leading-snug tracking-[0.08em] text-paper">{p.title}</h2>
                 </Link>
               </Reveal>
             </li>

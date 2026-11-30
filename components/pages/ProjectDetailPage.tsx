@@ -66,7 +66,7 @@ export default function ProjectDetailPage({ id, section = "matte" }: { id: strin
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, ease: EASE }}
-              className="font-display text-[clamp(2.6rem,6.5vw,6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.02em] text-paper"
+              className="break-keep font-display text-[clamp(2.2rem,5.5vw,5.25rem)] font-semibold uppercase leading-[1.05] tracking-[-0.02em] text-paper"
             >
               {project.title}
             </motion.h1>
@@ -143,13 +143,13 @@ export default function ProjectDetailPage({ id, section = "matte" }: { id: strin
           <SmartImage src={thumb(prev)} alt="" className={`hidden ${thumbCls} shrink-0 sm:block`} imgClassName="h-full w-full object-cover" />
           <span>
             <span className="block text-[10px] uppercase tracking-[0.3em] text-mute">← Previous</span>
-            <span className="mt-2 block font-display text-[clamp(1rem,2.2vw,1.6rem)] font-semibold uppercase tracking-[0.02em] text-paper">{prev.title}</span>
+            <span className="mt-2 block break-keep font-display text-[clamp(1rem,2.2vw,1.6rem)] font-semibold uppercase leading-tight tracking-[0.02em] text-paper">{prev.title}</span>
           </span>
         </Link>
         <Link href={`${back.path}/${next.id}`} className="group flex items-center justify-end gap-4 px-5 py-10 text-right transition-colors hover:bg-ink-2 md:gap-8 md:px-10 md:py-14">
           <span>
             <span className="block text-[10px] uppercase tracking-[0.3em] text-mute">Next →</span>
-            <span className="mt-2 block font-display text-[clamp(1rem,2.2vw,1.6rem)] font-semibold uppercase tracking-[0.02em] text-paper">{next.title}</span>
+            <span className="mt-2 block break-keep font-display text-[clamp(1rem,2.2vw,1.6rem)] font-semibold uppercase leading-tight tracking-[0.02em] text-paper">{next.title}</span>
           </span>
           <SmartImage src={thumb(next)} alt="" className={`hidden ${thumbCls} shrink-0 sm:block`} imgClassName="h-full w-full object-cover" />
         </Link>

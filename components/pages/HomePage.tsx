@@ -108,7 +108,7 @@ function SelectedWorks() {
                 imgClassName="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.035]"
               />
               <div className="mt-4 border-t border-line pt-4">
-                <h3 className="font-display text-[14px] font-medium tracking-[0.14em] text-paper">{p.title}</h3>
+                <h3 className="break-keep font-display text-[14px] font-medium tracking-[0.08em] text-paper">{p.title}</h3>
               </div>
             </Link>
           </Reveal>
