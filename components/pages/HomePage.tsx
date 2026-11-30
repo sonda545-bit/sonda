@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { asset, getFeaturedConcepts, getFeaturedProjects, site } from "@/lib/content";
+import { asset, getFeaturedConcepts, getFeaturedProjects, getProjects, site } from "@/lib/content";
 import { LineButton, Reveal, SectionHead, SmartImage } from "@/components/ui";
 import VideoPlayer from "@/components/VideoPlayer";
 
@@ -25,6 +25,7 @@ export default function HomePage() {
       </section>
       <SelectedWorks />
       <ConceptPreview />
+      <EtcPreview />
     </>
   );
 }
@@ -138,6 +139,37 @@ function ConceptPreview() {
       </div>
       <Reveal className="mt-16 flex justify-center md:mt-24">
         <LineButton href="/concept">View All Concepts</LineButton>
+      </Reveal>
+    </section>
+  );
+}
+
+function EtcPreview() {
+  const list = getProjects("etc").slice(0, 4);
+  if (!list.length) return null;
+  return (
+    <section className="mx-auto max-w-site px-5 pt-32 md:px-10 md:pt-48" aria-label="Etc preview">
+      <SectionHead title="Etc" />
+      <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 md:gap-x-8 md:gap-y-20">
+        {list.map((p, i) => (
+          <Reveal key={p.id} delay={(i % 2) * 0.12}>
+            <Link href={`/etc/${p.id}`} className="group block focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-8 focus-visible:outline-paper">
+              <SmartImage
+                src={p.cover}
+                alt={`${p.title} thumbnail`}
+                className="aspect-video"
+                imgClassName="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.035]"
+              />
+              <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-line pt-4">
+                <h3 className="break-keep font-display text-[14px] font-medium tracking-[0.08em] text-paper">{p.title}</h3>
+                {p.category && <span className="shrink-0 text-[10px] uppercase tracking-[0.24em] text-mute">{p.category}</span>}
+              </div>
+            </Link>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="mt-16 flex justify-center md:mt-24">
+        <LineButton href="/etc">View All Etc</LineButton>
       </Reveal>
     </section>
   );
