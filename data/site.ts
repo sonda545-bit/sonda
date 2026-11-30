@@ -14,20 +14,20 @@ import type { SiteConfig, Project, ConceptArtwork } from "@/lib/types";
  *  1. 사이트 정보
  * ------------------------------------------------------------------------- */
 export const site: SiteConfig = {
-  artistName: "ARTIST NAME",
+  artistName: "SON DAYOUNG",
   role: "Digital Matte Painter / Visual Artist",
   heroTitle: ["Digital Matte Painter", "& Visual Artist"],
   heroSubtitle: "Crafting Worlds Beyond Reality.",
   heroImage: "/images/hero/hero.jpg",
   // 사이트 공유 시 보이는 대표 이미지 (Open Graph)
   ogImage: "/images/hero/hero.jpg",
-  siteUrl: "https://your-domain.vercel.app", // 배포 후 실제 주소로 변경
+  siteUrl: "https://sonda-blush.vercel.app", // 도메인을 바꾸면 여기도 변경
   description:
     "Portfolio of a digital matte painter — matte painting, VFX breakdowns, showreel and concept art for film and television.",
-  email: "hello@example.com",
+  email: "sonda545@gmail.com",
+  // SNS 추가 예시: { label: "ArtStation", url: "https://www.artstation.com/아이디" },
   social: [
-    { label: "Instagram", url: "https://instagram.com/" },
-    { label: "ArtStation", url: "https://artstation.com/" },
+    { label: "Instagram", url: "https://www.instagram.com/da__yy_s/" },
   ],
   showreel: {
     title: "Showreel",
