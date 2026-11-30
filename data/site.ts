@@ -583,7 +583,7 @@ const etcShot = (project: string, n: number, title: string, description: string,
 export const etcProjects: Project[] = [
   {
     id: "ad-background",
-    title: "광고 배경",
+    title: "PONY",
     year: "",
     category: "Commercial",
     cover: "/images/etc/ad-background/cover.jpg",
@@ -595,7 +595,7 @@ export const etcProjects: Project[] = [
     featured: false,
     order: 1,
     shots: [
-      etcShot("ad-background", 1, "Background Matte", "Sky and cloud background with a tower.", false),
+      etcShot("ad-background", 1, "8K Background", "8K sky and cloud background with a tower.", false),
     ],
   },
   {
@@ -610,7 +610,7 @@ export const etcProjects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 2,
+    order: 4,
     shots: [
       etcShot("liar", 1, "Cliffside", "Retaining wall replaced with a rocky hillside."),
     ],
@@ -627,31 +627,14 @@ export const etcProjects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 3,
+    order: 5,
     shots: [
       etcShot("love-me", 1, "Cleanup", "Green element removed from the shot."),
     ],
   },
   {
-    id: "mobeom-taxi",
-    title: "모범택시",
-    year: "",
-    category: "",
-    cover: "/images/etc/mobeom-taxi/cover.jpg",
-    video: "",
-    role: "Digital Matte Painter",
-    scope: [],
-    description: "",
-    software: [],
-    featured: false,
-    order: 4,
-    shots: [
-      etcShot("mobeom-taxi", 1, "Building Signage", "Hospital facade signage replaced."),
-    ],
-  },
-  {
     id: "mv-puppet",
-    title: "뮤직비디오 인형극",
+    title: "XG — PUPPET SHOW",
     year: "",
     category: "Music Video",
     cover: "/images/etc/mv-puppet/cover.jpg",
@@ -661,14 +644,14 @@ export const etcProjects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 5,
+    order: 3,
     shots: [
       etcShot("mv-puppet", 1, "White Desert", "Greenscreen replaced with a white desert landscape."),
     ],
   },
   {
     id: "mv-clyua",
-    title: "뮤직비디오 클유아",
+    title: "CLOSE YOUR EYES — SOB",
     year: "",
     category: "Music Video",
     cover: "/images/etc/mv-clyua/cover.jpg",
@@ -678,7 +661,7 @@ export const etcProjects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 6,
+    order: 2,
     shots: [
       etcShot("mv-clyua", 1, "Storm Sky", "Figure composited into a stormy sky over the city, frame extended.", false),
     ],
