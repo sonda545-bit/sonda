@@ -84,12 +84,13 @@ export function ImageFallback({ label }: { label?: string }) {
 }
 
 /** "01 / SHOWREEL" 형식 섹션 제목 */
-export function SectionHead({ index, title, action }: { index: string; title: string; action?: ReactNode }) {
+export function SectionHead({ index, title, action }: { index?: string; title: string; action?: ReactNode }) {
   return (
     <Reveal>
       <div className="mb-10 flex items-end justify-between gap-6 border-b border-line pb-5 md:mb-14">
         <h2 className="font-display text-[13px] font-medium tracking-[0.32em] text-paper">
-          <span className="text-mute">{index} /</span> {title}
+          {index && <span className="text-mute">{index} / </span>}
+          {title}
         </h2>
         {action}
       </div>

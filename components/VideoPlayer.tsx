@@ -13,6 +13,9 @@ export default function VideoPlayer({ src, poster, title }: { src: string; poste
   const [error, setError] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const v = parseVideo(src);
+  // YouTube 는 poster 가 없으면 고화질 썸네일 → 없으면 기본 썸네일
+  const [ytThumb, setYtThumb] = useState("maxresdefault");
+  const cover = poster ? asset(poster) : v.kind === "youtube" ? `https://i.ytimg.com/vi/${v.id}/${ytThumb}.jpg` : "";
 
   const start = () => {
     setStarted(true);
@@ -61,9 +64,19 @@ export default function VideoPlayer({ src, poster, title }: { src: string; poste
           className="group absolute inset-0 flex items-center justify-center focus-visible:outline-none"
           aria-label={`Play ${title}`}
         >
-          {v.kind !== "file" && poster && (
+          {v.kind !== "file" && cover && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={asset(poster)} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <img
+              src={cover}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+              onLoad={(e) => {
+                // maxresdefault 가 없을 때 YouTube 는 120px 회색 이미지를 돌려줌
+                if (!poster && ytThumb === "maxresdefault" && e.currentTarget.naturalWidth < 200) setYtThumb("hqdefault");
+              }}
+              onError={() => !poster && setYtThumb("hqdefault")}
+            />
           )}
           <span className="absolute inset-0 bg-black/30 transition-colors duration-700 group-hover:bg-black/15" />
           <span className="relative flex h-20 w-20 items-center justify-center rounded-full border border-paper/70 backdrop-blur-[2px] transition-all duration-700 group-hover:scale-105 group-hover:border-paper group-focus-visible:outline group-focus-visible:outline-1 group-focus-visible:outline-offset-4 group-focus-visible:outline-paper md:h-24 md:w-24">

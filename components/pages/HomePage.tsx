@@ -14,12 +14,12 @@ export default function HomePage() {
     <>
       <Hero />
       <section className="mx-auto max-w-site px-5 pt-28 md:px-10 md:pt-44" aria-labelledby="sec-showreel">
-        <SectionHead index="01" title="Showreel" action={<LineButton href="/showreel" variant="text">Open</LineButton>} />
+        <SectionHead title="Showreel" action={<LineButton href="/showreel" variant="text">Open</LineButton>} />
         <Reveal>
           <VideoPlayer src={site.showreel.src} poster={site.showreel.poster} title={site.showreel.title} />
           <div className="mt-5 flex justify-between text-[11px] uppercase tracking-[0.28em] text-mute">
             <span>{site.showreel.title}</span>
-            <span>{site.showreel.year}</span>
+            {site.showreel.year && <span>{site.showreel.year}</span>}
           </div>
         </Reveal>
       </section>
@@ -96,7 +96,7 @@ function SelectedWorks() {
   const list = getFeaturedProjects().slice(0, 4);
   return (
     <section className="mx-auto max-w-site px-5 pt-32 md:px-10 md:pt-48" aria-label="Selected works">
-      <SectionHead index="02" title="Selected Works" />
+      <SectionHead title="Selected Works" />
       <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 md:gap-x-8 md:gap-y-20">
         {list.map((p, i) => (
           <Reveal key={p.id} delay={(i % 2) * 0.12}>
@@ -126,7 +126,7 @@ function ConceptPreview() {
   const list = getFeaturedConcepts();
   return (
     <section className="mx-auto max-w-site px-5 pt-32 md:px-10 md:pt-48" aria-label="Concept preview">
-      <SectionHead index="03" title="Concept" />
+      <SectionHead title="Concept" />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
         {list.map((c, i) => (
           <Reveal key={c.id} delay={i * 0.08}>

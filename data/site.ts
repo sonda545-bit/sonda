@@ -31,13 +31,14 @@ export const site: SiteConfig = {
   ],
   showreel: {
     title: "Showreel",
-    year: "20XX",
+    year: "", // 비워두면 연도를 표시하지 않음 (예: "2026")
     // 아래 중 하나만 넣으면 됩니다.
     //  · MP4 파일:   "/videos/showreel.mp4"
     //  · YouTube:   "https://www.youtube.com/watch?v=XXXXXXXXXXX"
     //  · Vimeo:     "https://vimeo.com/000000000"
-    src: "/videos/showreel.mp4",
-    poster: "/images/hero/showreel-poster.jpg",
+    src: "https://www.youtube.com/watch?v=j-ycoB2oKks",
+    // 재생 전 썸네일. 비워두면 YouTube 썸네일을 자동 사용
+    poster: "",
   },
 };
 

@@ -27,7 +27,7 @@ export default function ShowreelPage() {
           <VideoPlayer src={r.src} poster={r.poster} title={r.title} />
           <div className="mt-5 flex items-baseline justify-between border-t border-line pt-4">
             <p className="font-display text-[14px] font-medium tracking-[0.14em] text-paper">{r.title}</p>
-            <p className="text-[11px] tracking-[0.24em] text-mute">{r.year}</p>
+            {r.year && <p className="text-[11px] tracking-[0.24em] text-mute">{r.year}</p>}
           </div>
         </motion.div>
       </div>
