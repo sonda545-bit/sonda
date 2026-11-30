@@ -272,7 +272,7 @@ export const projects: Project[] = [
     year: "2023",
     category: "영화",
     poster: "/images/posters/concrete-utopia.jpg",
-    cover: "/images/projects/concrete-utopia/shot-02-after.jpg",
+    cover: "/images/projects/concrete-utopia/shot-01-after.jpg",
     role: "Digital Matte Painter",
     scope: [],
     description: "",
@@ -280,9 +280,9 @@ export const projects: Project[] = [
     featured: false,
     order: 12,
     shots: [
-      shot("concrete-utopia", 1, "Debris Detail", "Rubble detail added."),
-      shot("concrete-utopia", 2, "Ruined City", "Wide matte of the collapsed city.", false),
-      shot("concrete-utopia", 3, "Collapsed Building", "Collapsed building and debris."),
+      shot("concrete-utopia", 1, "Ruined City", "Wide matte of the collapsed city.", false),
+      shot("concrete-utopia", 2, "Collapsed Building", "Collapsed building and debris."),
+      shot("concrete-utopia", 3, "Debris Detail", "Rubble detail added."),
     ],
   },
   {
