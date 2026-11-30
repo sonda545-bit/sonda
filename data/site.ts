@@ -81,8 +81,8 @@ export const projects: Project[] = [
     featured: true,
     order: 1,
     shots: [
-      shot("mutjin-shinsegye", 1, "Palace Bridge", "Trees and background replaced around the palace bridge."),
-      shot("mutjin-shinsegye", 2, "Cherry Blossoms", "Cherry blossoms added to the street trees."),
+      shot("mutjin-shinsegye", 1, "Cherry Blossoms", "Cherry blossoms added to the street trees."),
+      shot("mutjin-shinsegye", 2, "Palace Bridge", "Trees and background replaced around the palace bridge."),
     ],
   },
   {
