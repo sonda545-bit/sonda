@@ -354,8 +354,9 @@ export const projects: Project[] = [
     featured: false,
     order: 16,
     shots: [
-      shot("insaengeun-areumdawo", 1, "Ginkgo Street", "Autumn ginkgo trees added and frame extended.", false),
-      shot("insaengeun-areumdawo", 2, "Snowfield", "Snow landscape extended around the plate.", false),
+      shot("insaengeun-areumdawo", 1, "Ginkgo Street", "Autumn ginkgo trees added and frame extended."),
+      shot("insaengeun-areumdawo", 2, "Theater Square", "Bluescreen replaced with period theater signage and buildings."),
+      shot("insaengeun-areumdawo", 3, "Snowfield", "Snow landscape extended around the plate."),
     ],
   },
   {
