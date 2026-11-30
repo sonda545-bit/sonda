@@ -9,7 +9,7 @@ export default function EtcPage() {
   const list = getProjects("etc");
   return (
     <>
-      <PageIntro title="Etc" subtitle="Commercials & Music Videos" />
+      <PageIntro title="Etc" subtitle="Commercials, Music Videos & Other Works" />
       <section className="mx-auto max-w-site px-5 md:px-10" aria-label="Etc projects">
         {list.length === 0 ? (
           <p className="border-t border-line pt-8 text-[11px] uppercase tracking-[0.3em] text-mute">Coming soon</p>
