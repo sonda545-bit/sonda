@@ -593,13 +593,13 @@ export const etcProjects: Project[] = [
 
 /* ---------------------------------------------------------------------------
  *  4. 콘셉트 아트 (CONCEPT 페이지)
- *  · featured: true 인 항목이 홈 화면 CONCEPT 섹션에 표시됩니다 (최대 4개).
+ *  · 홈 화면 CONCEPT 섹션에는 featured: true 인 항목이 먼저, 나머지가 순서대로 채워집니다 (최대 4개).
  * ------------------------------------------------------------------------- */
 export const concepts: ConceptArtwork[] = [
-  { id: "concept-01", title: "CONCEPT 01", category: "Environment Concept", image: "/images/concept/concept-01.jpg", description: "Placeholder — replace with your concept art.", featured: true, order: 1 },
-  { id: "concept-02", title: "CONCEPT 02", category: "World Building", image: "/images/concept/concept-02.jpg", description: "Placeholder — replace with your concept art.", featured: true, order: 2 },
-  { id: "concept-03", title: "CONCEPT 03", category: "Cinematic Concept", image: "/images/concept/concept-03.jpg", description: "Placeholder — replace with your concept art.", featured: true, order: 3 },
-  { id: "concept-04", title: "CONCEPT 04", category: "Environment Concept", image: "/images/concept/concept-04.jpg", description: "Placeholder — replace with your concept art.", featured: false, order: 4 },
-  { id: "concept-05", title: "CONCEPT 05", category: "Architecture", image: "/images/concept/concept-05.jpg", description: "Placeholder — replace with your concept art.", featured: true, order: 5 },
-  { id: "concept-06", title: "CONCEPT 06", category: "Personal Artwork", image: "/images/concept/concept-06.jpg", description: "Placeholder — replace with your concept art.", featured: false, order: 6 },
+  { id: "hwangya-concept-01", title: "황야 — Concept 01", year: "2024", image: "/images/concept/hwangya-concept-01.jpg", description: "", featured: true, order: 1 },
+  { id: "hwangya-concept-02", title: "황야 — Concept 02", year: "2024", image: "/images/concept/hwangya-concept-02.jpg", description: "BEFORE / 진행중", featured: false, order: 2 },
+  { id: "hwangya-concept-03", title: "황야 — Concept 03", year: "2024", image: "/images/concept/hwangya-concept-03.jpg", description: "BEFORE / 진행중", featured: false, order: 3 },
+  // 세로로 긴 이미지는 thumb(목록용 윗부분)을 따로 두고, 클릭하면 전체를 세로 스크롤로 보여줍니다
+  { id: "samjin-credit-01", title: "삼진그룹 영어토익반 — End Credit Concept 01", year: "2020", image: "/images/concept/samjin-credit-01.jpg", thumb: "/images/concept/samjin-credit-01-thumb.jpg", description: "", featured: false, order: 4 },
+  { id: "samjin-credit-02", title: "삼진그룹 영어토익반 — End Credit Concept 02", year: "2020", image: "/images/concept/samjin-credit-02.jpg", thumb: "/images/concept/samjin-credit-02-thumb.jpg", description: "", featured: false, order: 5 },
 ];

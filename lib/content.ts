@@ -33,9 +33,10 @@ export const getAdjacentProjects = (id: string, section: Section = "matte") => {
 };
 
 export const getConcepts = () => [...concepts].sort(byOrder);
+/** 홈 화면용: featured 를 먼저, 나머지를 순서대로 채워 최대 4개 */
 export const getFeaturedConcepts = () => {
-  const f = getConcepts().filter((c) => c.featured);
-  return (f.length ? f : getConcepts()).slice(0, 4);
+  const all = getConcepts();
+  return [...all.filter((c) => c.featured), ...all.filter((c) => !c.featured)].slice(0, 4);
 };
 
 export const pad = (n: number) => String(n).padStart(2, "0");

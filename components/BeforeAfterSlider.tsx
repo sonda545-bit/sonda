@@ -96,6 +96,16 @@ export default function BeforeAfterSlider({
   };
 
   const clipRight = mode === "before" ? 0 : mode === "after" ? 100 : 100 - pos;
+
+  // 세로로 아주 긴 이미지(엔딩 크레딧 등): 화면 너비에 맞춰 세로 스크롤로 보기
+  if (!hasBefore && ratio && ratio < 0.45 && !failed) {
+    return (
+      <div ref={stageRef} className="h-full w-full overflow-y-auto overscroll-contain" tabIndex={0} aria-label={`${alt} — scroll to view`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset(after)} alt={alt} className="mx-auto block h-auto w-full max-w-[900px]" />
+      </div>
+    );
+  }
   const showHandle = hasBefore && mode === "compare";
 
   return (

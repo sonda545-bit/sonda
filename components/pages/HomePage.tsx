@@ -130,7 +130,7 @@ function ConceptPreview() {
         {list.map((c, i) => (
           <Reveal key={c.id} delay={i * 0.08}>
             <Link href="/concept" className="group block" aria-label={`${c.title} — view concepts`}>
-              <SmartImage src={c.image} alt={c.title} className="aspect-[3/4]" imgClassName="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.04]" />
+              <SmartImage src={c.thumb ?? c.image} alt={c.title} className="aspect-[3/4]" imgClassName="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.04]" />
               <p className="mt-3 text-[10px] uppercase tracking-[0.28em] text-mute transition-colors group-hover:text-paper">{c.title}</p>
             </Link>
           </Reveal>

@@ -29,7 +29,7 @@ export default function ConceptPage() {
                   className="group relative block w-full focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-paper"
                   aria-label={`Open ${c.title}`}
                 >
-                  <SmartImage src={c.image} alt={c.title} className="w-full" imgClassName="block h-auto w-full transition-transform duration-[1600ms] ease-out group-hover:scale-[1.025]" />
+                  <SmartImage src={c.thumb ?? c.image} alt={c.title} className="w-full" imgClassName="block h-auto w-full transition-transform duration-[1600ms] ease-out group-hover:scale-[1.025]" />
                   <span className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-black/60 via-black/0 to-black/0 p-5 opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus-visible:opacity-100">
                     <span className="text-left">
                       <span className="block font-display text-[13px] font-medium tracking-[0.14em] text-paper">{c.title}</span>

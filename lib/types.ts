@@ -51,6 +51,9 @@ export type ConceptArtwork = {
   title: string;
   category?: string;
   image: string;
+  /** 목록용 미리보기 (세로로 아주 긴 이미지 등). 없으면 image 사용 */
+  thumb?: string;
+  year?: string;
   description?: string;
   featured?: boolean;
   order: number;
