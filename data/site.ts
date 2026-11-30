@@ -31,7 +31,7 @@ export const site: SiteConfig = {
   ],
   showreel: {
     title: "Showreel",
-    year: "", // 비워두면 연도를 표시하지 않음 (예: "2026")
+    year: "2019", // 비워두면 연도를 표시하지 않음
     // 아래 중 하나만 넣으면 됩니다.
     //  · MP4 파일:   "/videos/showreel.mp4"
     //  · YouTube:   "https://www.youtube.com/watch?v=XXXXXXXXXXX"

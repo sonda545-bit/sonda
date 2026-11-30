@@ -96,7 +96,7 @@ function SelectedWorks() {
   const list = getFeaturedProjects().slice(0, 4);
   return (
     <section className="mx-auto max-w-site px-5 pt-32 md:px-10 md:pt-48" aria-label="Selected works">
-      <SectionHead title="Selected Works" />
+      <SectionHead title="Matte Painting" />
       <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 md:gap-x-8 md:gap-y-20">
         {list.map((p, i) => (
           <Reveal key={p.id} delay={(i % 2) * 0.12}>
@@ -107,9 +107,8 @@ function SelectedWorks() {
                 className="aspect-[2.39/1]"
                 imgClassName="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.035]"
               />
-              <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4">
+              <div className="mt-4 border-t border-line pt-4">
                 <h3 className="font-display text-[14px] font-medium tracking-[0.14em] text-paper">{p.title}</h3>
-                <span className="text-[11px] tracking-[0.2em] text-mute">{p.year}</span>
               </div>
             </Link>
           </Reveal>

@@ -24,10 +24,7 @@ export default function MattePaintPage() {
                     className="aspect-[2/3]"
                     imgClassName="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035]"
                   />
-                  <div className="mt-4 flex items-baseline justify-between gap-3">
-                    <h2 className="truncate font-display text-[13px] font-medium tracking-[0.12em] text-paper">{p.title}</h2>
-                    <span className="shrink-0 text-[11px] tracking-[0.18em] text-mute">{p.year}</span>
-                  </div>
+                  <h2 className="mt-4 truncate font-display text-[13px] font-medium tracking-[0.12em] text-paper">{p.title}</h2>
                 </Link>
               </Reveal>
             </li>
