@@ -208,7 +208,7 @@ export const projects: Project[] = [
       shot("cashero", 1, "Eyes — v01", "Clouded-eye look development, version 01."),
       shot("cashero", 2, "Eyes — v02", "Version 02 with irritated sclera."),
       shot("cashero", 3, "Eyes — v03", "Version 03 with heavier veining."),
-      shot("cashero", 4, "Mall Destruction", "Debris and destruction added inside the mall."),
+      shot("cashero", 4, "Floor Cracks", "Cracks added across the mall floor."),
     ],
   },
   {
