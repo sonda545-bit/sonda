@@ -1,0 +1,49 @@
+import { projects, concepts, site } from "@/data/site";
+
+const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
+
+export { site };
+
+export const getProjects = () =>
+  [...projects].sort(byOrder).map((p) => ({ ...p, shots: [...p.shots].sort(byOrder) }));
+
+export const getProject = (id: string) => getProjects().find((p) => p.id === id);
+
+export const getFeaturedProjects = () => {
+  const f = getProjects().filter((p) => p.featured);
+  return f.length ? f : getProjects().slice(0, 4);
+};
+
+export const getAdjacentProjects = (id: string) => {
+  const list = getProjects();
+  const i = list.findIndex((p) => p.id === id);
+  return {
+    prev: i > 0 ? list[i - 1] : list[list.length - 1],
+    next: i < list.length - 1 ? list[i + 1] : list[0],
+  };
+};
+
+export const getConcepts = () => [...concepts].sort(byOrder);
+export const getFeaturedConcepts = () => {
+  const f = getConcepts().filter((c) => c.featured);
+  return (f.length ? f : getConcepts()).slice(0, 4);
+};
+
+export const pad = (n: number) => String(n).padStart(2, "0");
+
+/** public 폴더 경로를 실제 URL로 변환 (미리보기 환경에서는 상대경로 사용) */
+export const asset = (p?: string) => {
+  if (!p) return "";
+  if (/^(https?:)?\/\//.test(p) || p.startsWith("data:")) return p;
+  const base = typeof window !== "undefined" ? (window as unknown as { __ASSET_BASE__?: string }).__ASSET_BASE__ : undefined;
+  return base !== undefined ? base + p.replace(/^\//, "") : p;
+};
+
+/** 영상 주소 판별: mp4 / youtube / vimeo */
+export const parseVideo = (src: string) => {
+  const yt = src.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  if (yt) return { kind: "youtube" as const, id: yt[1] };
+  const vm = src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm) return { kind: "vimeo" as const, id: vm[1] };
+  return { kind: "file" as const, id: src };
+};
