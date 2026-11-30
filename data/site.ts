@@ -14,7 +14,7 @@ import type { SiteConfig, Project, ConceptArtwork } from "@/lib/types";
  *  1. 사이트 정보
  * ------------------------------------------------------------------------- */
 export const site: SiteConfig = {
-  artistName: "SON DAYOUNG",
+  artistName: "SON DA YOUNG",
   role: "Digital Matte Painter / Visual Artist",
   heroTitle: ["Digital Matte Painter", "& Visual Artist"],
   heroSubtitle: "Crafting Worlds Beyond Reality.",
