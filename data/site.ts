@@ -600,8 +600,8 @@ export const etcProjects: Project[] = [
  * ------------------------------------------------------------------------- */
 export const concepts: ConceptArtwork[] = [
   { id: "hwangya-concept-01", title: "황야 — Concept 01", year: "2024", image: "/images/concept/hwangya-concept-01.jpg", description: "", featured: true, order: 1 },
-  { id: "hwangya-concept-02", title: "황야 — Concept 02", year: "2024", image: "/images/concept/hwangya-concept-02.jpg", description: "BEFORE / 진행중", featured: false, order: 2 },
-  { id: "hwangya-concept-03", title: "황야 — Concept 03", year: "2024", image: "/images/concept/hwangya-concept-03.jpg", description: "BEFORE / 진행중", featured: false, order: 3 },
+  { id: "hwangya-concept-02", title: "황야 — Concept 02", year: "2024", image: "/images/concept/hwangya-concept-02.jpg", description: "", featured: false, order: 2 },
+  { id: "hwangya-concept-03", title: "황야 — Concept 03", year: "2024", image: "/images/concept/hwangya-concept-03.jpg", description: "", featured: false, order: 3 },
   // 세로로 긴 이미지는 thumb(목록용 윗부분)을 따로 두고, 클릭하면 전체를 세로 스크롤로 보여줍니다
   { id: "samjin-credit-01", title: "삼진그룹 영어토익반 — End Credit Concept 01", year: "2020", image: "/images/concept/samjin-credit-01.jpg", thumb: "/images/concept/samjin-credit-01-thumb.jpg", description: "", featured: false, order: 4 },
   { id: "samjin-credit-02", title: "삼진그룹 영어토익반 — End Credit Concept 02", year: "2020", image: "/images/concept/samjin-credit-02.jpg", thumb: "/images/concept/samjin-credit-02-thumb.jpg", description: "", featured: false, order: 5 },
