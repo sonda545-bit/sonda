@@ -18,9 +18,9 @@ export const site: SiteConfig = {
   role: "Digital Matte Painter / Visual Artist",
   heroTitle: ["Digital Matte Painter", "& Visual Artist"],
   heroSubtitle: "Crafting Worlds Beyond Reality.",
-  heroImage: "/images/hero/hero.jpg",
+  heroImage: "/images/hero/hero-clouds.jpg",
   // 사이트 공유 시 보이는 대표 이미지 (Open Graph)
-  ogImage: "/images/hero/hero.jpg",
+  ogImage: "/images/hero/hero-clouds.jpg",
   siteUrl: "https://sonda-blush.vercel.app", // 도메인을 바꾸면 여기도 변경
   description:
     "Portfolio of a digital matte painter — matte painting, VFX breakdowns, showreel and concept art for film and television.",
