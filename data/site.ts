@@ -308,7 +308,7 @@ export const projects: Project[] = [
     year: "2022",
     category: "영화",
     poster: "/images/posters/yacha.jpg",
-    cover: "/images/projects/yacha/shot-02-after.jpg",
+    cover: "/images/projects/yacha/shot-01-after.jpg",
     role: "Digital Matte Painter",
     scope: [],
     description: "",
@@ -316,8 +316,9 @@ export const projects: Project[] = [
     featured: false,
     order: 14,
     shots: [
-      shot("yacha", 1, "Night City", "City lights and buildings added above the set, frame extended upward."),
-      shot("yacha", 2, "Aerial City", "City skyline extended in an aerial shot."),
+      shot("yacha", 1, "Aerial City", "City skyline and foreground buildings in an aerial shot."),
+      shot("yacha", 2, "Night City", "Night skyline and city lights added above the parking lot."),
+      shot("yacha", 3, "Window View", "Night city view added beyond the window."),
     ],
   },
   {
