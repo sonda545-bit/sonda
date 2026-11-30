@@ -433,6 +433,7 @@ export const projects: Project[] = [
     order: 20,
     shots: [
       shot("samjin-group", 1, "Period Signage", "Storefront signage replaced for the period."),
+      shot("samjin-group", 2, "Injured Dog", "Wounds and blood stains painted onto the dog."),
     ],
   },
   {
