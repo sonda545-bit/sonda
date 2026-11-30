@@ -29,6 +29,8 @@ export const site: SiteConfig = {
   social: [
     { label: "Instagram", url: "https://www.instagram.com/da__yy_s/" },
   ],
+  // 홈 화면 Matte Painting 섹션에 보여줄 작품 (아래 projects 의 id, 적은 순서대로 최대 4개)
+  homeMattePainting: ["seulpeun-yeoldae", "pureun-gil", "kim-bujang", "mutjin-shinsegye"],
   showreel: {
     title: "Showreel",
     year: "2019", // 비워두면 연도를 표시하지 않음
@@ -48,7 +50,7 @@ export const site: SiteConfig = {
  *  · id 는 영문 소문자·숫자·하이픈만 사용하세요. 이미지 폴더 이름과 같아야 합니다.
  *  · shot(...) 끝에 false 가 붙은 컷은 BEFORE 없이 한 장으로 보여줍니다.
  *  · order 가 작은 순서대로 표시됩니다 (1 = 맨 앞).
- *  · featured: true 인 작품이 홈 화면 Matte Painting 섹션에 표시됩니다 (최대 4개).
+ *  · 홈 화면 Matte Painting 섹션의 작품과 순서는 위 site.homeMattePainting 에서 정합니다.
  *  · scope(작업 범위) · software · description 을 채우면 상세 페이지에 표시되고, 비워두면 숨겨집니다.
  * ------------------------------------------------------------------------- */
 const shot = (
@@ -96,7 +98,7 @@ export const projects: Project[] = [
     scope: [],
     description: "",
     software: [],
-    featured: false,
+    featured: true,
     order: 2,
     shots: [
       shot("seulpeun-yeoldae", 1, "Night Street", "Street buildings replaced with a curved apartment block, frame extended."),
@@ -186,7 +188,7 @@ export const projects: Project[] = [
     scope: [],
     description: "",
     software: [],
-    featured: true,
+    featured: false,
     order: 7,
     shots: [
       shot("made-in-korea", 1, "Airfield", "Sky, runway and terminal environment built around the aircraft elements."),

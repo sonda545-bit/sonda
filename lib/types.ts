@@ -12,6 +12,8 @@ export type SiteConfig = {
   email: string;
   social: SocialLink[];
   showreel: { title: string; year: string; src: string; poster?: string };
+  /** 홈 Matte Painting 섹션에 보여줄 작품 id (적은 순서대로, 최대 4개) */
+  homeMattePainting?: string[];
 };
 
 export type Shot = {

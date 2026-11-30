@@ -19,6 +19,11 @@ export const getProjects = (section: Section = "matte") => sorted(section === "e
 export const getProject = (id: string, section: Section = "matte") => getProjects(section).find((p) => p.id === id);
 
 export const getFeaturedProjects = () => {
+  const ids = site.homeMattePainting ?? [];
+  if (ids.length) {
+    const picked = ids.map((id) => getProject(id)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+    if (picked.length) return picked;
+  }
   const f = getProjects().filter((p) => p.featured);
   return f.length ? f : getProjects().slice(0, 4);
 };
