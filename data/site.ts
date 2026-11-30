@@ -100,7 +100,8 @@ export const projects: Project[] = [
     order: 2,
     shots: [
       shot("seulpeun-yeoldae", 1, "Night Street", "Street buildings replaced with a curved apartment block, frame extended."),
-      shot("seulpeun-yeoldae", 2, "Wound", "Facial wound and blood enhanced."),
+      shot("seulpeun-yeoldae", 2, "Apartment Block", "Building replaced with a curved apartment block at dusk, frame extended."),
+      shot("seulpeun-yeoldae", 3, "Wound", "Neck wound and blood enhanced."),
     ],
   },
   {
