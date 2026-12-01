@@ -30,7 +30,7 @@ export const site: SiteConfig = {
     { label: "Instagram", url: "https://www.instagram.com/da__yy_s/" },
   ],
   // 홈 화면 Matte Painting 섹션에 보여줄 작품 (아래 projects 의 id, 적은 순서대로 최대 4개)
-  homeMattePainting: ["seulpeun-yeoldae", "pureun-gil", "kim-bujang", "made-in-korea"],
+  homeMattePainting: ["seulpeun-yeoldae", "pureun-gil", "kim-bujang", "concrete-utopia"],
   showreel: {
     title: "Showreel",
     year: "2019", // 비워두면 연도를 표시하지 않음
