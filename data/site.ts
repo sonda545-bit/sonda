@@ -564,23 +564,6 @@ export const etcProjects: Project[] = [
     ],
   },
   {
-    id: "mv-puppet",
-    title: "XG — PUPPET SHOW",
-    year: "",
-    category: "Music Video",
-    cover: "/images/etc/mv-puppet/cover.jpg",
-    video: "",
-    role: "Digital Matte Painter",
-    scope: [],
-    description: "",
-    software: [],
-    featured: false,
-    order: 3,
-    shots: [
-      etcShot("mv-puppet", 1, "White Desert", "Greenscreen replaced with a white desert landscape."),
-    ],
-  },
-  {
     id: "mv-clyua",
     title: "CLOSE YOUR EYES — SOB",
     year: "",
@@ -592,7 +575,7 @@ export const etcProjects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 4,
+    order: 3,
     shots: [
       etcShot("mv-clyua", 1, "Storm Sky", "Figure composited into a stormy sky over the city, frame extended.", false),
     ],
