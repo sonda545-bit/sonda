@@ -30,7 +30,7 @@ export const site: SiteConfig = {
     { label: "Instagram", url: "https://www.instagram.com/da__yy_s/" },
   ],
   // 홈 화면 Matte Painting 섹션에 보여줄 작품 (아래 projects 의 id, 적은 순서대로 최대 4개)
-  homeMattePainting: ["seulpeun-yeoldae", "pureun-gil", "kim-bujang", "mutjin-shinsegye"],
+  homeMattePainting: ["seulpeun-yeoldae", "pureun-gil", "kim-bujang", "made-in-korea"],
   showreel: {
     title: "Showreel",
     year: "2019", // 비워두면 연도를 표시하지 않음
@@ -70,24 +70,6 @@ const shot = (
 
 export const projects: Project[] = [
   {
-    id: "mutjin-shinsegye",
-    title: "멋진 신세계",
-    year: "2026",
-    category: "드라마",
-    poster: "/images/posters/mutjin-shinsegye.jpg",
-    cover: "/images/projects/mutjin-shinsegye/shot-01-after.jpg",
-    role: "Digital Matte Painter",
-    scope: [],
-    description: "",
-    software: [],
-    featured: true,
-    order: 1,
-    shots: [
-      shot("mutjin-shinsegye", 1, "Cherry Blossoms", "Cherry blossoms added to the street trees."),
-      shot("mutjin-shinsegye", 2, "Palace Bridge", "Trees and background replaced around the palace bridge."),
-    ],
-  },
-  {
     id: "seulpeun-yeoldae",
     title: "슬픈 열대",
     year: "2026",
@@ -99,7 +81,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: true,
-    order: 2,
+    order: 1,
     shots: [
       shot("seulpeun-yeoldae", 1, "Night Street", "Street buildings replaced with a curved apartment block, frame extended."),
       shot("seulpeun-yeoldae", 2, "Apartment Block", "Building replaced with a curved apartment block at dusk, frame extended."),
@@ -118,7 +100,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: true,
-    order: 3,
+    order: 2,
     shots: [
       shot("pureun-gil", 1, "Limb Distortion", "Skin and limb deformation paint-over."),
       shot("pureun-gil", 2, "Night Signage", "Building signage replaced and extended."),
@@ -136,7 +118,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 4,
+    order: 3,
     shots: [
       shot("esquire", 1, "Butterfly", "Partial prop completed into a full butterfly."),
     ],
@@ -153,7 +135,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: true,
-    order: 5,
+    order: 4,
     shots: [
       shot("kim-bujang", 1, "Skyline & Park", "Sky replacement, skyline and a 3D park built over the greenhouse roofs."),
       shot("kim-bujang", 2, "Forest & Facade", "Hillside changed to full foliage and signage added to the building."),
@@ -171,7 +153,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 6,
+    order: 5,
     shots: [
       shot("concrete-market", 1, "Decay", "Facial decay and cracked wall paint-over."),
       shot("concrete-market", 2, "Rubble", "Greenscreen replaced with collapsed rubble."),
@@ -189,7 +171,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 7,
+    order: 6,
     shots: [
       shot("made-in-korea", 1, "Airfield", "Sky, runway and terminal environment built around the aircraft elements."),
     ],
@@ -206,7 +188,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 8,
+    order: 7,
     shots: [
       shot("cashero", 1, "Eyes — v01", "Clouded-eye look development, version 01."),
       shot("cashero", 2, "Eyes — v02", "Version 02 with irritated sclera."),
@@ -226,28 +208,11 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 9,
+    order: 8,
     shots: [
       shot("hwangya", 1, "Wound", "Injury make-up enhanced."),
       shot("hwangya", 2, "Ruined Road", "Night ruins built around the road."),
       shot("hwangya", 3, "Ruins Extension", "Wide ruins extended from the original plate.", false),
-    ],
-  },
-  {
-    id: "jaebeol-x-hyeongsa",
-    title: "재벌X형사",
-    year: "2024",
-    category: "드라마",
-    poster: "/images/posters/jaebeol-x-hyeongsa.jpg",
-    cover: "/images/projects/jaebeol-x-hyeongsa/shot-01-after.jpg",
-    role: "Digital Matte Painter",
-    scope: [],
-    description: "",
-    software: [],
-    featured: false,
-    order: 10,
-    shots: [
-      shot("jaebeol-x-hyeongsa", 1, "Runway Extension", "Night airfield and terminal extended from the original plate.", false),
     ],
   },
   {
@@ -262,7 +227,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 11,
+    order: 9,
     shots: [
       shot("pokgun", 1, "Through the Glass", "Facial injury seen through glass."),
       shot("pokgun", 2, "Blood", "Blood and wounds enhanced."),
@@ -281,7 +246,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 12,
+    order: 10,
     shots: [
       shot("concrete-utopia", 1, "Ruined City", "Wide matte of the collapsed city.", false),
       shot("concrete-utopia", 2, "Collapsed Building", "Collapsed building and debris."),
@@ -300,7 +265,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 13,
+    order: 11,
     shots: [
       shot("moving", 1, "Night Blossoms", "Cherry blossoms added to a night exterior."),
     ],
@@ -317,7 +282,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 14,
+    order: 12,
     shots: [
       shot("beopjjeon", 1, "Mountain Backdrop", "Snow-capped mountains added behind the hangar."),
     ],
@@ -334,7 +299,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 15,
+    order: 13,
     shots: [
       shot("yacha", 1, "Aerial City", "City skyline and foreground buildings in an aerial shot."),
       shot("yacha", 2, "Night City", "Night skyline and city lights added above the parking lot."),
@@ -353,7 +318,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 16,
+    order: 14,
     shots: [
       shot("hunt", 1, "Coastline", "Sea and coastline added to the landscape."),
       shot("hunt", 2, "Interior — 1001f", "Background replaced, frame 1001."),
@@ -372,28 +337,11 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 17,
+    order: 15,
     shots: [
       shot("insaengeun-areumdawo", 1, "Ginkgo Street", "Autumn ginkgo trees added and frame extended."),
       shot("insaengeun-areumdawo", 2, "Theater Square", "Bluescreen replaced with period theater signage and buildings."),
       shot("insaengeun-areumdawo", 3, "Snowfield", "Snow landscape extended around the plate."),
-    ],
-  },
-  {
-    id: "shurup",
-    title: "슈룹",
-    year: "2022",
-    category: "드라마",
-    poster: "/images/posters/shurup.jpg",
-    cover: "/images/projects/shurup/shot-01-after.jpg",
-    role: "Digital Matte Painter",
-    scope: [],
-    description: "",
-    software: [],
-    featured: false,
-    order: 18,
-    shots: [
-      shot("shurup", 1, "Frost Night", "Frost and snow added across the village at night."),
     ],
   },
   {
@@ -408,7 +356,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 19,
+    order: 16,
     shots: [
       shot("seolganghwa", 1, "Period Facade", "Covered facade rebuilt with period tiles, vintage signage and a blossom tree."),
       shot("seolganghwa", 2, "Period Street", "Modern elements replaced with a period overpass, storefronts and bare winter trees."),
@@ -433,7 +381,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 20,
+    order: 17,
     shots: [
       shot("dambo", 1, "Sunset Sky", "Sky replaced with a sunset over the neighborhood."),
     ],
@@ -450,7 +398,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 21,
+    order: 18,
     shots: [
       shot("samjin-group", 1, "Period Signage", "Storefront signage replaced for the period."),
       shot("samjin-group", 2, "Injured Dog", "Wounds and blood stains painted onto the dog."),
@@ -468,7 +416,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 22,
+    order: 19,
     shots: [
       shot("jumanji3-screenx", 1, "ScreenX Sky Extension 01", "Center frame extended to the ScreenX side panels with a painted sky.", false),
       shot("jumanji3-screenx", 2, "ScreenX Sky Extension 02", "Center frame extended to the ScreenX side panels with a painted sky.", false),
@@ -487,7 +435,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 23,
+    order: 20,
     shots: [
       shot("item", 1, "Station Extension", "Greenscreen replaced with a station and city environment."),
     ],
@@ -504,7 +452,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 24,
+    order: 21,
     shots: [
       shot("cheonmun", 1, "Palace Sky", "Mountain backdrop replaced with sky and distant palace roofs."),
     ],
@@ -521,7 +469,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 25,
+    order: 22,
     shots: [
       shot("7nyeonui-bam", 1, "Key Visual", "Original plate extended into the key visual.", false),
     ],
@@ -538,7 +486,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 26,
+    order: 23,
     shots: [
       shot("wanbyeokhan-tain", 1, "Night Neighborhood", "Greenscreen replaced with a night hillside neighborhood."),
       shot("wanbyeokhan-tain", 2, "Matte", "Full matte painting for the shot.", false),
@@ -556,7 +504,7 @@ export const projects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 27,
+    order: 24,
     shots: [
       shot("gangcheolbi", 1, "Convention Center", "Building damage and debris added across the plaza."),
       shot("gangcheolbi", 2, "Plaza Aftermath", "Debris and damage added across the plaza."),
@@ -599,23 +547,6 @@ export const etcProjects: Project[] = [
     ],
   },
   {
-    id: "liar",
-    title: "라이어",
-    year: "",
-    category: "",
-    cover: "/images/etc/liar/cover.jpg",
-    video: "",
-    role: "Digital Matte Painter",
-    scope: [],
-    description: "",
-    software: [],
-    featured: false,
-    order: 4,
-    shots: [
-      etcShot("liar", 1, "Cliffside", "Retaining wall replaced with a rocky hillside."),
-    ],
-  },
-  {
     id: "love-me",
     title: "러브미",
     year: "",
@@ -627,7 +558,7 @@ export const etcProjects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 5,
+    order: 2,
     shots: [
       etcShot("love-me", 1, "Cleanup", "Green element removed from the shot."),
     ],
@@ -661,7 +592,7 @@ export const etcProjects: Project[] = [
     description: "",
     software: [],
     featured: false,
-    order: 2,
+    order: 4,
     shots: [
       etcShot("mv-clyua", 1, "Storm Sky", "Figure composited into a stormy sky over the city, frame extended.", false),
     ],
